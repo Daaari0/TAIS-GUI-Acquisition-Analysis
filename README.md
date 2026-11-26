@@ -1,2 +1,66 @@
-# TAIS-GUI-Acquisition-Analysis
-Unified Python GUI for the Transient Absorption Imaging System (TAIS). Combines automated 2D grid acquisition and hardware control (oscilloscope, motorized stage, shutters) with transient absorption data analysis, featuring global/independent curve fitting, threshold filtering, and 2D heatmap visualization.
+# TAIS GUI: Acquisition & Analysis
+Graphical User Interface (GUI) integrating automated 2D data acquisition, hardware control, and transient absorption spectra analysis into a single application. Built on top of the underlying SCPI oscilloscope drivers, GMT linear motorized stage controllers, USB relay shutter modules, and curve-fitting/heatmap analysis routines.
+
+## Core Features
+* **Unified Interface:** Merges hardware control, 1D/2D data acquisition, and 2D spatial data analysis into a single-entry application with a global Dark/Light theme toggle.
+* **Automated 2D Mapping:** Coordinates stage movement and oscilloscope capture for bidirectional grid scanning with real-time scan duration estimates and live progress tracking.
+* **Real-Time Instrument Configuration:** Allows live adjustment of Rohde & Schwarz oscilloscope parameters (channels, scale divisions, averaging) that automatically carry over to 2D grid scans.
+* **Manual Hardware Control:** Dedicated standalone panels for manual stage positioning (with live 2D travel scatter plot) and manual shutter toggling.
+* **Integrated Data Analysis:** Supports global shared-lifetime and independent curve-fitting, amplitude threshold cutoffs, interactive heatmap navigation, and `.TXT` data export optimized for OriginLab, MATLAB, and ImageJ.
+
+## Project Structure
+* `main.py`: The single-entry point script used to launch the Graphical User Interface.
+* `RnS_scope_pkg/`: Mid- and high-level functions and driver-wrapper class for the oscilloscope.
+* `GMT_Stage_pkg/`: Core motor controller communication package.
+* `Shutters_pkg/`: Shutters' logic-dedicated package (USB relay).
+* `Utilities_pkg/`: Data saving routines, coordinate mapping, curve-fitting algorithms, and mathematical helper functions.
+
+## Getting Started
+
+Launch the application by running the single-entry point file:
+```bash
+python main.py
+```
+
+Upon launch, the homepage window allows you to either connect the hardware instruments (to unlock the acquisition and control panels) or proceed directly to the **Analysis** panel for offline data processing.
+
+---
+
+### 1. Hardware Initialization
+To unlock the manual control and acquisition panels:
+1. Enter the corresponding serial **COM Port** for the motorized stage on the homepage.
+2. Click the green **Connect Instruments** button.
+3. Verify that no physical obstacles are obstructing the stage path, then click **Continue** on the calibration warning popup (or **Cancel** to abort).
+4. Wait for the initialization progress bar to complete. Once ready, the acquisition panels unlock (blue buttons), the Analysis panel disables, and the connection button turns red (**Disconnect Instruments**).
+
+---
+
+### 2. Acquisition & Hardware Control Panels
+
+#### TAIS Panel (2D Grid Acquisition)
+1. Define the spatial coordinate boundaries and step sizes on the left-hand panel. A real-time estimate of the total scan duration updates automatically based on pixel count and oscilloscope settings.
+2. Click **Run TAIS Acq.** (turns into a **Stop** button during execution).
+3. In the metadata popup, choose whether to save the data, select a destination folder, enter experimental metadata, and optionally enable preview image saving.
+4. During the scan, the right-hand canvas displays live pixel plots alongside status logs and a progress bar. Each pixel is saved as `TAIS_yyyymmdd_000.csv` (incrementing sequentially) containing stage positions and acquisition parameters in the file header.
+
+#### Oscilloscope Panel (Configuration & 1D Acquisition)
+1. Configure active channels, scale divisions, and advanced acquisition parameters in the collapsible left-hand menu. Settings update on the hardware in real time and apply automatically to 2D TAIS scans.
+2. Click **Run Acquisition** to execute a single-point measurement (e.g., in-cuvette).
+3. Once finished, click the enabled green **Save** button to select a target directory and append metadata. Waveforms are stored sequentially as `ScopeAcq_yyyymmdd_000.csv`.
+
+#### Stage & Shutters Panels (Manual Control)
+* **Stage Panel:** Move the stage to exact target coordinates or apply incremental axis steps when no acquisition is running. Includes a live scatter plot tracking the current position within the full travel range.
+* **Shutters Panel:** Manually open or close both shutters via dedicated toggles when no acquisition is running.
+* *Note: Manual adjustments in the Stage and Shutters panels operate independently and do not override automated scan routines.*
+
+---
+
+### 3. Data Analysis Panel
+This panel is strictly formatted for 2D acquisition datasets generated by the TAIS program (single-point `ScopeAcq` files are not supported).
+
+1. Click the top-left folder selection button to load a directory containing 2D `.CSV` acquisition files and input the required fitting parameters.
+2. *(Optional)* Check the visualization box next to the run button to render individual data traces and fit lines during/after fitting. Note that enabling live rendering significantly increases total processing time.
+3. Click **Run Analysis**. Once complete, the generated spatial heatmaps display in the right-hand viewer.
+4. Use the top banner controls to cycle through plots, delete unwanted figures, or save individual/all heatmaps.
+5. Apply amplitude threshold cutoffs from the newly revealed left-hand controls if desired; updated heatmaps will be appended to the viewer.
+6. Click **Save Outputs** to export the summary `.TXT` files for external plotting software, or click **Refresh Panel** to reset the workspace.
