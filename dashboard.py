@@ -142,8 +142,13 @@ class TAISDashboard(ctk.CTk):
 
         # Branding Home Dashboard (default disconnected view)
         logo_name = "logoTAIS.png"
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        logo_path = os.path.join(script_dir, f"assets\\{logo_name}")
+        import sys 
+        if getattr(sys, "frozen", False):
+            base_dir = os.path.dirname(sys.executable)
+        else:
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+        
+        logo_path = os.path.join(base_dir, "assets", logo_name)
 
         try:
             self.logo_image = ctk.CTkImage(
