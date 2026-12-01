@@ -14,9 +14,6 @@ from logic.thread_manager import run_thread, set_button_to_run, set_button_to_st
 # Live waveform rendering and plot generation modules
 from logic.plot_utils import plot_waveform
 
-from panels.oscilloscope_panel import collapse_settings_if_expanded
-
-
 # Main window lock states and command formatting maps
 from utils.functionality_manager import freeze_panel, unfreeze_panel, update_status
 from utils.scpi_mapping import convert_input_to_SCPI
@@ -138,7 +135,8 @@ def run_scope_acquisition(app):
 
     #Double check it is disabled if scope doesnt enter finish logic
     app.scope_save_button.configure(state= 'disabled', fg_color="gray")
-
+    
+    from panels.oscilloscope_panel import collapse_settings_if_expanded
     collapse_settings_if_expanded(app)
 
     # Clear old plot
