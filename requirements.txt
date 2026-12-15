@@ -1,0 +1,10 @@
+customtkinter==5.2.2
+cx_Freeze==8.6.4
+matplotlib==3.10.9
+numpy==2.4.6
+pandas==3.0.3
+Pillow==12.2.0
+pyhid_usb_relay==1.3.0
+pyvisa==1.16.1
+scipy==1.17.1
+seaborn==0.13.2
