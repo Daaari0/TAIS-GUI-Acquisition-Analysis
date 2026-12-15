@@ -38,7 +38,7 @@ def add_plot(app, panel, fig, replace=False):
         app.current_plot = 0
 
     # Initialize the fig_orig_size dictionary  BEFORE the if-else block
-    if not hasattr(app, "fig_orig_size"):
+    if not isinstance(getattr(app, "fig_orig_size", None), dict):
         app.fig_orig_size = {}
 
 
