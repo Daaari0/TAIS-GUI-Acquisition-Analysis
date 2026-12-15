@@ -26,7 +26,7 @@ def plot_waveform(app, panel_name, samples, time_per_div, title='Oscilloscope Wa
     app.scope_fig = plt.figure(figsize=(10, 4))  
     
     # Store original size
-    app.fig_orig_size = app.scope_fig.get_size_inches().copy() 
+    #app.fig_orig_size = app.scope_fig.get_size_inches().copy() #FIXME commented
 
     plt.plot(time_axis, samples, color='blue', linewidth=1)
     plt.title(title)
