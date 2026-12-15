@@ -62,10 +62,10 @@ def build_plot_panel(app, parent_frame, panel,
 
         # Row frame for progressbar after plot and mgs area
         bar_frame = ctk.CTkFrame(app.right_panel['tais'], fg_color="transparent")
-        bar_frame.pack(pady=10, padx=20, fill='x')
-        
+        bar_frame.pack(pady=10)
+
         progress = ctk.CTkProgressBar(bar_frame, width=640)
-        progress.pack(pady=(0, 10), fill='x')
+        progress.pack(pady=(0, 10))
         progress.set(0)
         
         app.tais_progressbar = progress
